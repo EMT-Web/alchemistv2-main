@@ -8,7 +8,14 @@ module.exports = {
       { protocol: "https", hostname: "media-cdn.tripadvisor.com" },
       { protocol: "https", hostname: "dynamic-media-cdn.tripadvisor.com" },
     ],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    // Free plan allows 5,000 image transformations a month. Every width below is
+    // one more copy Vercel makes of each photo, so keep the list short.
+    // 1920 covers full width photos on desktop; 640 and 1080 cover phones and tablets.
+    deviceSizes: [640, 1080, 1920],
+    imageSizes: [128, 256, 384],
+    formats: ["image/webp"],
+    // Keep each optimized copy for 31 days so it is not made again.
+    minimumCacheTTL: 2678400,
   },
   // Optimize production builds
   compress: true,
