@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import { hasOptimized, staticLoader } from './optimizedImage'
 
 const SLIDES = [
   '/cms/21b97a43bc01a80f83acc204029f580c03013c6b.jpg', // Sahara dunes, camel caravan
@@ -18,13 +19,34 @@ const AUTOPLAY_MS = 6000
 function HomeHero({ title, tag, p, slides = SLIDES, slideAlts = SLIDE_ALTS }: any) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  // Only the first slide is in the initial HTML. The other slides are added once
+  // the page has finished loading, so on a phone they no longer compete with the
+  // first photo (the page's main image) for bandwidth.
+  const [showRest, setShowRest] = useState(false)
   const timer = useRef<ReturnType<typeof setInterval> | null>(null)
   const count = slides.length
 
-  const go = (n: number) => setIndex(((n % count) + count) % count)
+  const go = (n: number) => {
+    setShowRest(true)
+    setIndex(((n % count) + count) % count)
+  }
 
   useEffect(() => {
-    if (count < 2 || paused) return
+    if (count < 2) return
+    let t: ReturnType<typeof setTimeout> | undefined
+    const reveal = () => {
+      t = setTimeout(() => setShowRest(true), 1500)
+    }
+    if (document.readyState === 'complete') reveal()
+    else window.addEventListener('load', reveal, { once: true })
+    return () => {
+      window.removeEventListener('load', reveal)
+      if (t) clearTimeout(t)
+    }
+  }, [count])
+
+  useEffect(() => {
+    if (count < 2 || paused || !showRest) return
     const reduce =
       typeof window !== 'undefined' &&
       window.matchMedia &&
@@ -34,7 +56,7 @@ function HomeHero({ title, tag, p, slides = SLIDES, slideAlts = SLIDE_ALTS }: an
     return () => {
       if (timer.current) clearInterval(timer.current)
     }
-  }, [count, paused])
+  }, [count, paused, showRest])
 
   useEffect(() => {
     const onVis = () => setPaused(document.hidden)
@@ -51,7 +73,9 @@ function HomeHero({ title, tag, p, slides = SLIDES, slideAlts = SLIDE_ALTS }: an
     >
       {slides.map((src: string, i: number) => (
         <div key={src} className={`hero-slider__slide${i === index ? ' is-active' : ''}`} aria-hidden={i !== index}>
+          {(i === 0 || showRest) && (
           <Image
+            loader={hasOptimized(src) ? staticLoader : undefined}
             src={src}
             alt={slideAlts?.[i] || 'Morocco landscape on an Escorted Morocco Tours trip'}
             fill
@@ -59,6 +83,7 @@ function HomeHero({ title, tag, p, slides = SLIDES, slideAlts = SLIDE_ALTS }: an
             priority={i === 0}
             style={{ objectFit: 'cover' }}
           />
+          )}
         </div>
       ))}
       <div className="hero-wrap__scrim" />

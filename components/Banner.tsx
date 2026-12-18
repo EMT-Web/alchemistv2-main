@@ -5,7 +5,7 @@ function Banner() {
     <section className="cta-banner">
       <div
         className="cta-banner__bg"
-        style={{ backgroundImage: 'url("/cms/21b97a43bc01a80f83acc204029f580c03013c6b.jpg")' }}
+        style={{ backgroundImage: 'url("/opt/21b97a43bc01a80f83acc204029f580c03013c6b-1920.webp")' }}
       />
       <div className="cta-banner__scrim" />
       <div className="container">

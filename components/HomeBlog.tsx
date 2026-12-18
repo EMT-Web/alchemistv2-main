@@ -1,5 +1,6 @@
 import React from 'react'
 import { urlFor } from '../sanity'
+import { optimizedSrc } from './optimizedImage'
 
 function fmtDate(d: string) {
   try {
@@ -28,7 +29,7 @@ function HomeBlog({ posts }: any) {
 
         <div className="row">
           {items.map((p: any) => {
-            const img = p.mainImage ? urlFor(p.mainImage).url() : p.localImage
+            const img = optimizedSrc(p.mainImage ? urlFor(p.mainImage).url() : p.localImage, 800)
             return (
               <div key={p._id || p.slug?.current} className="col-md-4 d-flex ftco-animate">
                 <a href={`/blog/${p.slug.current}`} className="post-card">

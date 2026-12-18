@@ -23,7 +23,7 @@ const config = {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/studio/', '/_next/', '/admin/']
+        disallow: ['/api/', '/studio/', '/admin/']
       },
       { userAgent: 'GPTBot', allow: '/' },
       { userAgent: 'ChatGPT-User', allow: '/' },

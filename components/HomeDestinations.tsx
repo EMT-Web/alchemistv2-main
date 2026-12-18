@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { urlFor } from '../sanity'
+import { optimizedSrc } from './optimizedImage'
 
 function HomeDestinations({ destinations }: any) {
   const trackRef = useRef<HTMLDivElement>(null)
@@ -49,7 +50,7 @@ function HomeDestinations({ destinations }: any) {
               <div key={destination._id} className="project-destination">
                 <div
                   className="img"
-                  style={{ backgroundImage: `url(${urlFor(destination.mainImage).url()})` }}
+                  style={{ backgroundImage: `url(${optimizedSrc(urlFor(destination.mainImage).url(), 800)})` }}
                 >
                   <div className="text">
                     <div className="city">
