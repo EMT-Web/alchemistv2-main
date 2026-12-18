@@ -14,6 +14,8 @@ import SEO, { createTourSchema, createBreadcrumbSchema, createFAQSchema } from '
 import { TRIPADVISOR_URL, TRIPADVISOR_RATING, TRIPADVISOR_REVIEW_COUNT } from '../../components/tripadvisor'
 
 const WHATSAPP = 'https://wa.me/212623668013'
+// Same rule as the server check in helpers/sendInquiry.ts, so a typo is caught before sending.
+const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/
 
 type FormValues = {
   name: string
@@ -120,7 +122,11 @@ function tourDetails({ tour, destinations, relatedTours }: any) {
   const [isError, setIsError] = useState<boolean | null>(null)
   const [errorMessage, setErrorMessage] = useState('')
   const [sending, setSending] = useState(false)
-  const { register, handleSubmit } = useForm<FormValues>()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>()
   const startedAt = useRef(0)
   // Earliest selectable travel date; set after mount so the static HTML never goes stale.
   const [today, setToday] = useState<string>()
@@ -451,17 +457,60 @@ function tourDetails({ tour, destinations, relatedTours }: any) {
               <div className="tourx-inquiry">
                 <h3>Plan this trip</h3>
                 <p className="tourx-inquiry__sub">
-                  No payment required. We usually reply within an hour.
+                  No payment required. We reply within 24 hours.
                 </p>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                  <input type="text" placeholder="Your name" {...register('name', { required: true })} />
-                  <input type="email" placeholder="Your email" {...register('email', { required: true })} />
+                <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                  <label htmlFor="tf-name">
+                    Your name <span className="form-req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="tf-name"
+                    type="text"
+                    placeholder="Jane Doe"
+                    autoComplete="name"
+                    className={errors.name ? 'is-invalid' : undefined}
+                    aria-required="true"
+                    aria-invalid={errors.name ? 'true' : 'false'}
+                    aria-describedby={errors.name ? 'tf-name-err' : undefined}
+                    {...register('name', {
+                      required: 'Please enter your name.',
+                      validate: (v) => (v || '').trim().length > 0 || 'Please enter your name.',
+                    })}
+                  />
+                  {errors.name && (
+                    <p id="tf-name-err" className="form-err" role="alert">
+                      {errors.name.message}
+                    </p>
+                  )}
+                  <label htmlFor="tf-email">
+                    Email <span className="form-req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="tf-email"
+                    type="email"
+                    inputMode="email"
+                    placeholder="you@email.com"
+                    autoComplete="email"
+                    className={errors.email ? 'is-invalid' : undefined}
+                    aria-required="true"
+                    aria-invalid={errors.email ? 'true' : 'false'}
+                    aria-describedby={errors.email ? 'tf-email-err' : undefined}
+                    {...register('email', {
+                      required: 'Please enter your email so we can reply to you.',
+                      pattern: { value: EMAIL_PATTERN, message: 'Please check your email address. It looks incomplete.' },
+                    })}
+                  />
+                  {errors.email && (
+                    <p id="tf-email-err" className="form-err" role="alert">
+                      {errors.email.message}
+                    </p>
+                  )}
                   <label>Arrival date</label>
                   <input type="date" min={today} {...register('arrivalDate')} />
                   <label>Departure date</label>
                   <input type="date" min={today} {...register('departureDate')} />
                   <input type="number" placeholder="Number of travellers" min={1} max={40} {...register('travelers')} />
-                  <textarea rows={4} placeholder="Anything you'd like to change or ask?" {...register('message', { required: true })} />
+                  <textarea rows={4} placeholder="Anything you'd like to change or ask? (optional)" {...register('message')} />
                   {/* Spam trap: hidden from people, often filled in by bots. */}
                   <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
                     <label htmlFor="tf-website">Leave this field empty</label>
@@ -469,7 +518,7 @@ function tourDetails({ tour, destinations, relatedTours }: any) {
                   </div>
                   {isError === false && (
                     <div className="tourx-inquiry__ok">
-                      <strong>Thank you!</strong> Your message has been sent — we&apos;ll be in touch shortly.
+                      <strong>Thank you!</strong> Your message has been sent. We&apos;ll reply within 24 hours.
                     </div>
                   )}
                   {isError === true && (

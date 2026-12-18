@@ -62,11 +62,17 @@ export default function CookieBanner() {
           </div>
           <div className="cookie-text">
             <h3>We Value Your Privacy</h3>
-            <p>
+            <p className="cookie-short">
+              We use cookies to analyze traffic and improve your visit.{' '}
+              <a href="/privacy-policy" target="_blank" style={{ color: '#f15d30', textDecoration: 'underline' }}>
+                Privacy Policy
+              </a>
+            </p>
+            <p className="cookie-long">
               We use cookies to enhance your browsing experience, serve personalized content, 
               and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.
             </p>
-            <p className="cookie-small">
+            <p className="cookie-small cookie-long">
               <a href="/privacy-policy" target="_blank" style={{ color: '#f15d30', textDecoration: 'underline' }}>
                 Learn more about our Privacy Policy
               </a>
@@ -197,37 +203,77 @@ export default function CookieBanner() {
           }
         }
 
+        .cookie-short {
+          display: none;
+        }
+
+        @keyframes slideUpBar {
+          from {
+            transform: translateY(100%);
+          }
+          to {
+            transform: translateY(0);
+          }
+        }
+
+        /* Phones: a small bar at the bottom of the screen instead of a large card.
+           Reject and Accept are the same size, so saying no is as easy as saying yes. */
         @media (max-width: 768px) {
+          .cookie-banner-overlay {
+            display: none;
+          }
+
           .cookie-banner {
-            bottom: 10px;
-            width: 95%;
-            padding: 20px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: none;
+            transform: none;
+            border-radius: 12px 12px 0 0;
+            padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+            animation: slideUpBar 0.3s ease-out;
           }
 
           .cookie-banner-content {
-            flex-direction: column;
-            gap: 15px;
+            gap: 0;
+            margin-bottom: 10px;
           }
 
-          .cookie-icon {
-            font-size: 30px;
+          .cookie-icon,
+          .cookie-text h3,
+          .cookie-long {
+            display: none;
           }
 
-          .cookie-text h3 {
-            font-size: 18px;
-          }
-
-          .cookie-text p {
+          .cookie-text p.cookie-short {
+            display: block;
+            margin: 0;
             font-size: 13px;
+            line-height: 1.45;
+            color: #444;
           }
 
           .cookie-buttons {
-            flex-direction: column-reverse;
             gap: 10px;
+            justify-content: stretch;
           }
 
           .cookie-buttons button {
-            width: 100%;
+            flex: 1 1 0;
+            padding: 10px 12px;
+            font-size: 14px;
+          }
+
+          .btn-reject {
+            background: #fff;
+            color: #333;
+            border: 1px solid #bbb !important;
+          }
+
+          .btn-accept {
+            border: 1px solid #f15d30 !important;
           }
         }
       `}</style>

@@ -1738,3 +1738,12 @@ a.btn.cta-banner__wa:hover,
 .erh-cta__inner { position: relative; z-index: 1; max-width: 760px; }
 .erh-cta h2 { color: #fff; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; margin-bottom: 12px; }
 .erh-cta p { color: rgba(255,255,255,.9); font-size: 1.08rem; }
+
+/* Inquiry forms: required marks and field errors (name and email are required) */
+.form-req { color: #b53228; font-weight: 700; }
+.form-err { color: #b53228; font-size: .82rem; font-weight: 600; margin: 4px 0 0; line-height: 1.4; }
+.tourx-inquiry .form-err { margin: -4px 0 2px; }
+.tourx-inquiry input.is-invalid,
+.contactx-form .form-control.is-invalid { border-color: #b53228; background-color: #fff8f7; }
+.tourx-inquiry input.is-invalid:focus,
+.contactx-form .form-control.is-invalid:focus { border-color: #b53228; box-shadow: 0 0 0 3px rgba(181, 50, 40, .15); }

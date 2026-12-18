@@ -15,6 +15,8 @@ type FormValues = {
 }
 
 const WHATSAPP = 'https://wa.me/212623668013'
+// Same rule as the server check in helpers/sendInquiry.ts, so a typo is caught before sending.
+const EMAIL_PATTERN = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/
 const PHONE = '+212623668013'
 const EMAIL = 'info@escortedmoroccotours.com'
 const FACEBOOK = 'https://web.facebook.com/helloescortedmoroccotours'
@@ -26,7 +28,11 @@ function contact() {
   const [isError, setIsError] = useState(null as any)
   const [errorMessage, setErrorMessage] = useState('')
   const [sending, setSending] = useState(false)
-  const { register, handleSubmit } = useForm<FormValues>()
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>()
   const startedAt = useRef(0)
   // Earliest selectable travel date; set after mount so the static HTML never goes stale.
   const [today, setToday] = useState<string>()
@@ -118,8 +124,8 @@ function contact() {
               <h2>Start planning your journey</h2>
               <p>
                 Our team of experienced local guides is committed to delivering the highest level of
-                service. Send us a message and we&apos;ll reply with ideas and a draft itinerary —
-                usually within a day.
+                service. Send us a message and we&apos;ll reply with ideas and a draft itinerary
+                within 24 hours.
               </p>
 
               <ul className="contactx__list">
@@ -180,33 +186,62 @@ function contact() {
 
             {/* ----------------------------------------------------- form */}
             <div className="col-lg-7 contactx__formwrap">
-              <form onSubmit={handleSubmit(onSubmit)} className="contactx-form">
+              <form onSubmit={handleSubmit(onSubmit)} className="contactx-form" noValidate>
                 <h3>Tell us about your trip</h3>
                 <p className="contactx-form__lead">
-                  Share your dates, how many of you are travelling and what you&apos;d like to see. Every field except the
-                  message is optional.
+                  Share your dates, how many of you are travelling and what you&apos;d like to see. Only your name and
+                  email are required, so we can reply to you.
                 </p>
 
                 <div className="contactx-form__row">
                   <div className="form-group">
-                    <label htmlFor="cf-name">Your name</label>
+                    <label htmlFor="cf-name">
+                      Your name <span className="form-req" aria-hidden="true">*</span>
+                    </label>
                     <input
                       id="cf-name"
                       type="text"
-                      className="form-control"
+                      className={`form-control${errors.name ? ' is-invalid' : ''}`}
                       placeholder="Jane Doe"
-                      {...register('name', { required: true })}
+                      autoComplete="name"
+                      aria-required="true"
+                      aria-invalid={errors.name ? 'true' : 'false'}
+                      aria-describedby={errors.name ? 'cf-name-err' : undefined}
+                      {...register('name', {
+                        required: 'Please enter your name.',
+                        validate: (v) => (v || '').trim().length > 0 || 'Please enter your name.',
+                      })}
                     />
+                    {errors.name && (
+                      <p id="cf-name-err" className="form-err" role="alert">
+                        {errors.name.message}
+                      </p>
+                    )}
                   </div>
                   <div className="form-group">
-                    <label htmlFor="cf-email">Email</label>
+                    <label htmlFor="cf-email">
+                      Email <span className="form-req" aria-hidden="true">*</span>
+                    </label>
                     <input
                       id="cf-email"
                       type="email"
-                      className="form-control"
+                      inputMode="email"
+                      className={`form-control${errors.email ? ' is-invalid' : ''}`}
                       placeholder="you@email.com"
-                      {...register('email', { required: true })}
+                      autoComplete="email"
+                      aria-required="true"
+                      aria-invalid={errors.email ? 'true' : 'false'}
+                      aria-describedby={errors.email ? 'cf-email-err' : undefined}
+                      {...register('email', {
+                        required: 'Please enter your email so we can reply to you.',
+                        pattern: { value: EMAIL_PATTERN, message: 'Please check your email address. It looks incomplete.' },
+                      })}
                     />
+                    {errors.email && (
+                      <p id="cf-email-err" className="form-err" role="alert">
+                        {errors.email.message}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -262,14 +297,14 @@ function contact() {
                     rows={6}
                     className="form-control"
                     placeholder="Which places would you like to visit? Any must-sees, pace or budget notes?"
-                    {...register('message', { required: true })}
+                    {...register('message')}
                   />
                 </div>
 
                 {isError === false && (
                   <div className="contactx-form__note contactx-form__note--ok">
-                    <strong>Thank you!</strong> Your message has been sent. Our team will get back to
-                    you shortly with more information about your tour.
+                    <strong>Thank you!</strong> Your message has been sent. Our team will reply within
+                    24 hours with more information about your tour.
                   </div>
                 )}
                 {isError === true && (
