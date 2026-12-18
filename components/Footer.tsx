@@ -63,6 +63,7 @@ function Footer() {
                 <li><a href="/destinations">Destinations</a></li>
                 <li><a href="/gallery">Gallery</a></li>
                 <li><a href="/booking-info">Booking Info</a></li>
+                <li><a href="/morocco-dmc">Travel Agents (DMC)</a></li>
                 <li><a href="/faqs">FAQs</a></li>
                 <li><a href="/privacy-policy">Privacy Policy</a></li>
               </ul>

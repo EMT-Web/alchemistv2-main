@@ -1748,3 +1748,50 @@ a.btn.cta-banner__wa:hover,
 .contactx-form .form-control.is-invalid { border-color: #b53228; background-color: #fff8f7; }
 .tourx-inquiry input.is-invalid:focus,
 .contactx-form .form-control.is-invalid:focus { border-color: #b53228; box-shadow: 0 0 0 3px rgba(181, 50, 40, .15); }
+
+/* ---- Morocco DMC partner page (pages/morocco-dmc.tsx) ------------------ */
+.dmc-section--soft { background: var(--r-bg-soft); }
+.dmc-intro__row { row-gap: 32px; }
+.dmc-intro p { color: var(--r-muted); line-height: 1.75; }
+.dmc-intro__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.dmc-intro__media { border-radius: 18px; overflow: hidden; box-shadow: var(--r-shadow-lg); }
+.dmc-intro__media img { display: block; }
+.dmc-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 46px;
+}
+.dmc-stats__item {
+  background: #fff; border: 1px solid var(--r-line); border-radius: var(--r-radius);
+  box-shadow: var(--r-shadow-sm); padding: 22px 18px; text-align: center;
+}
+.dmc-stats__item strong { display: block; color: var(--r-navy); font-size: 1.7rem; font-weight: 800; line-height: 1.1; }
+.dmc-stats__item span { display: block; color: var(--r-muted); font-size: .86rem; margin-top: 6px; }
+@media (max-width: 767.98px) { .dmc-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; } .dmc-stats__item strong { font-size: 1.35rem; } }
+.dmc-grid { margin-top: 34px; }
+.dmc-card {
+  width: 100%; background: #fff; border: 1px solid var(--r-line); border-radius: var(--r-radius);
+  box-shadow: var(--r-shadow-sm); padding: 28px 24px; margin-bottom: 24px; text-align: center;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.dmc-card:hover { transform: translateY(-4px); box-shadow: var(--r-shadow-md); }
+.dmc-card--left { text-align: left; }
+.dmc-card__icon {
+  width: 54px; height: 54px; border-radius: 50%; background: rgba(220,171,15,.12);
+  color: var(--r-gold-deep); font-size: 22px; display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 14px;
+}
+.dmc-card__title { color: var(--r-navy); font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; }
+.dmc-card__text { color: var(--r-muted); font-size: .92rem; line-height: 1.6; margin: 0; }
+.dmc-partners {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px;
+  margin-top: 18px; padding: 18px 22px; border-radius: var(--r-radius); background: var(--r-navy);
+}
+.dmc-partners__label { color: #ffd873; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.dmc-partners ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; }
+.dmc-partners li { color: #fff; font-size: .92rem; }
+.dmc-partners li .fa { color: var(--r-gold); margin-right: 4px; }
+.dmc-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0 18px; }
+@media (max-width: 991.98px) { .dmc-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) { .dmc-steps { grid-template-columns: 1fr; } }
+.dmc-steps .how-card { margin-bottom: 34px; }
+#partner-inquiry { scroll-margin-top: 90px; }
+.dmc-legal { color: var(--r-muted); font-size: .82rem; margin-top: 20px; line-height: 1.55; }

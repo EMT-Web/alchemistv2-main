@@ -58,6 +58,18 @@ export default async function sendInquiry(req: any, res: any) {
   const travelers = clean(body.travelers, 20)
   const message = clean(body.message, 5000, false)
   const subject = clean(body.subject, 150) || 'New Contact Form Inquiry'
+  // Extra fields sent only by the agency partner form (pages/morocco-dmc.tsx).
+  const partnerFields: Array<[string, string]> = [
+    ['Agency', clean(body.agency, 150)],
+    ['Type of business', clean(body.businessType, 80)],
+    ['Country', clean(body.country, 80)],
+    ['Agency website', clean(body.agencyWebsite, 200)],
+    ['Phone or WhatsApp', clean(body.phone, 40)],
+  ]
+  const partnerHtml = partnerFields
+    .filter(([, v]) => v)
+    .map(([k, v]) => `<p><strong>${k}:</strong> ${escapeHtml(v)}</p>`)
+    .join('\n    ')
 
   if (!name || !email || !EMAIL_RE.test(email)) {
     return res.status(400).json({ success: false, message: 'Please provide your name and a valid email address.' })
@@ -86,6 +98,7 @@ export default async function sendInquiry(req: any, res: any) {
     <h2>New Contact Inquiry</h2>
     <p><strong>Name:</strong> ${escapeHtml(name)}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+    ${partnerHtml}
     <p><strong>Arrival:</strong> ${escapeHtml(arrivalDate)}</p>
     <p><strong>Departure:</strong> ${escapeHtml(departureDate)}</p>
     <p><strong>Travelers:</strong> ${escapeHtml(travelers)}</p>

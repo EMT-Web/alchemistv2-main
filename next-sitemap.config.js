@@ -52,7 +52,7 @@ const config = {
     } else if (path.includes('/blog/')) {
       priority = 0.7
       changefreq = 'monthly'
-    } else if (path === '/best-time-to-visit-morocco' || path === '/marrakech-to-merzouga' || path === '/imperial-cities-of-morocco' || path === '/merzouga-luxury-desert-camps' || path === '/tours-from-errachidia') {
+    } else if (path === '/best-time-to-visit-morocco' || path === '/marrakech-to-merzouga' || path === '/imperial-cities-of-morocco' || path === '/merzouga-luxury-desert-camps' || path === '/tours-from-errachidia' || path === '/morocco-dmc') {
       priority = 0.8
       changefreq = 'monthly'
     } else if (path === '/category/tours-from-errachidia') {
