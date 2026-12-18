@@ -61,7 +61,7 @@ const REASONS = [
   {
     icon: 'fa fa-certificate',
     title: 'Fully licensed and registered',
-    text: 'Escorted Morocco Tours SARLAU is a fully licensed Moroccan tour operator, locally owned and registered in Morocco (ICE 003967997000096, RC 4865).',
+    text: 'Escorted Morocco Tours SARLAU is a fully licensed Moroccan tour operator, locally owned and registered in Morocco. Tourism license TT/20837/2018, ICE 003967997000096, RC 4865.',
   },
   {
     icon: 'fa fa-tags',
@@ -114,7 +114,7 @@ const FAQS = [
   {
     question: 'Is Escorted Morocco Tours a licensed tour operator?',
     answer:
-      'Yes. Escorted Morocco Tours SARLAU is a fully licensed Moroccan tour operator, founded in 2018, with offices in Zagora and Marrakech. Our company registration is ICE 003967997000096, RC 4865.',
+      'Yes. Escorted Morocco Tours SARLAU is a fully licensed Moroccan tour operator, founded in 2018, with offices in Zagora and Marrakech. Our tourism license is TT/20837/2018, and our company registration is ICE 003967997000096, RC 4865.',
   },
   {
     question: 'Do you offer net rates to travel agencies?',
@@ -464,7 +464,7 @@ export default function MoroccoDmc() {
               </a>
 
               <p className="dmc-legal">
-                Escorted Morocco Tours SARLAU, licensed Moroccan tour operator. ICE 003967997000096, RC 4865.
+                Escorted Morocco Tours SARLAU, licensed Moroccan tour operator. Tourism license TT/20837/2018 · ICE 003967997000096 · RC 4865.
               </p>
             </div>
 
