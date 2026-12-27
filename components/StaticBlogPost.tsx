@@ -46,7 +46,7 @@ export default function StaticBlogPost({ post }: { post: LocalBlogPost }) {
         schema={combinedSchema}
       />
       <section className="hero-wrap hero-wrap-2">
-        <Image src={post.image} alt={post.title} fill style={{ objectFit: 'cover' }} sizes="100vw" />
+        <Image src={post.image} alt={post.imageAlt || post.title} fill style={{ objectFit: 'cover' }} sizes="100vw" />
         <div className="overlay"></div>
         <div className="container">
           <div className="row no-gutters slider-text js-fullheight align-items-end justify-content-center">
