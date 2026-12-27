@@ -104,7 +104,7 @@ In hotels, Riads, restaurants and shops in the main cities, you will usually fin
 
 ## Plan Your Trip
 
-The best place to practice is on the road with people who speak these languages every day. Our [7 day adventure through time and culture](/tours/7-days-adventure-through-time-and-culture-morocco) takes you through imperial cities, Amazigh villages and kasbahs, our [10 day culinary journey](/tours/10-days-journey-of-culinary-exploration) has you cooking with local families, where "bnin" will come in handy, and our [2 day Sahara tour from Marrakech to Zagora](/tours/2-days-sahara-desert-tour-marrakech-to-zagora-morocco) brings you to the Draa Valley, where our company is based. Every tour is private and can be shaped around your interests.
+The best place to practice is on the road with people who speak these languages every day. Our [adventure through time and culture tour](/tours/8-days-adventure-through-time-and-culture-morocco) takes you through imperial cities, Amazigh villages and kasbahs, our [10 day culinary journey](/tours/10-days-journey-of-culinary-exploration) has you cooking with local families, where "bnin" will come in handy, and our [2 day Sahara tour from Marrakech to Zagora](/tours/2-days-sahara-desert-tour-marrakech-to-zagora-morocco) brings you to the Draa Valley, where our company is based. Every tour is private and can be shaped around your interests.
 
 ## Related Reading
 
